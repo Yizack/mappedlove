@@ -1,5 +1,3 @@
-// @ts-expect-error no types from html-to-text
-import { convert } from "html-to-text";
 import type { AllowedComponentProps, VNodeProps } from "vue";
 import type AccountData from "~~/emails/AccountData.vue";
 import type AccountRecovery from "~~/emails/AccountRecovery.vue";
@@ -26,13 +24,7 @@ export const renderEmail = async <T extends keyof EmailTemplates>(
   templateName: T,
   props?: ExtractComponentProps<EmailTemplates[T]>
 ) => {
-  const html = await renderEmailComponent(templateName, props) as string;
-
-  const text: string = convert(html, {
-    selectors: [
-      { selector: "img", format: "skip" }
-    ]
-  });
+  const { html, text } = await renderEmailComponent(templateName, props, { plainText: true });
 
   return { html, text };
 };
