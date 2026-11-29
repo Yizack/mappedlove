@@ -4,9 +4,6 @@ strictPeerDependencies: false
 packages:
   - .
 
-overrides:
-  '@nuxt/cli': 4.1.0
-
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false

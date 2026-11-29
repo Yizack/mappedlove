@@ -14,7 +14,7 @@ export default defineNuxtConfig({
     "nuxt-webhook-validators",
     "@nuxthub/core",
     "nuxt-mailchannels",
-    "@comark/nuxt",
+    "@comark/vue",
     "nuxt-email-renderer",
     "@nuxt/test-utils"
   ],
