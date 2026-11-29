@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress";
 import type { HeadConfig } from "vitepress";
-import { SITE } from "./../../shared/utils/site";
-import { sidebar } from "./theme/sidebar";
+import { SITE } from "./../../shared/utils/site.ts";
+import { sidebar } from "./theme/sidebar.ts";
 
 // refer https://vitepress.dev/reference/site-config for details
 export default defineConfig({
