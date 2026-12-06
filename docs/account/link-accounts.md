@@ -1,6 +1,8 @@
 # 💟 Link account with my partner
 
-In MappedLove if you do not have a bond, you can not use at all any of our features, a bond is a connection between two accounts that allows them to share some data with each other. This can be done by creating a bond code or by entering your partner's bond code.
+In MappedLove if you do not have a bond, you can not use at all any of our features, a bond is a
+connection between two accounts that allows them to share some data with each other. This can be
+done by creating a bond code or by entering your partner's bond code.
 
 ## Create a bond code
 
