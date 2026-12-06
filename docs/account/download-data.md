@@ -14,12 +14,12 @@ If you still have access to your account, follow these steps to download your da
 
 ## Don't have access?
 
-If you no longer have access to your account, follow these steps to delete your account:
+If you no longer have access to your account, you can recover it or submit a request to download your data.
 
 ### Option 1: Recover your account
 
 1. Follow the <a href="/docs/account/account-recovery" target="_blank">Account recovery</a> guide.
-2. Once you regain access to your account, follow the steps from the previous section to delete your account.
+2. Once you regain access to your account, follow the steps in the previous section to download your data.
 
 ### Option 2: Submit a request
 
