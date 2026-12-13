@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
@@ -6,7 +8,7 @@ export default defineEventHandler(async (event) => {
   const partnerNumber = user.bond.partner1 === user.id ? 1 : 2;
 
   if (partnerNumber === 1 && user.bond.subscriptionId) {
-    const config = useRuntimeConfig(event);
+    const config = useRuntimeConfig();
     const paddle = new Paddle(config.paddle.secret);
     const subscription = await paddle.getPaddleSubscription(user.bond.subscriptionId);
     if (subscription && subscription.data.status === "active" && subscription.data.scheduled_change?.action !== "cancel") throw createError({ status: ErrorCode.FORBIDDEN, message: "premium_owner_leaving" });

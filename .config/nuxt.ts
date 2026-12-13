@@ -1,8 +1,7 @@
-import { SITE } from "../shared/utils/site";
-import icons from "./icons";
+import { SITE } from "../shared/utils/site.ts";
+import icons from "./icons.ts";
 
 export default defineNuxtConfig({
-  // future: { compatibilityVersion: 4 },
   modules: [
     "@nuxt/icon",
     "@nuxtjs/turnstile",
@@ -110,6 +109,7 @@ export default defineNuxtConfig({
       }
     }
   },
+  future: { compatibilityVersion: 5 },
   features: {
     inlineStyles: false
   },
@@ -126,10 +126,6 @@ export default defineNuxtConfig({
     },
     experimental: {
       tasks: true
-    },
-    // TODO: remove until windows bug is fixed
-    externals: {
-      inline: [/[\\/]node_modules[\\/]nuxt[\\/]dist[\\/]/]
     }
   },
   hub: {

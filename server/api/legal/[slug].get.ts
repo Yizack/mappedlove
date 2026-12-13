@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
+import { createError, defineEventHandler, getRouterParams } from "nuxt/server";
 import { parseMarkdown } from "comark";
 
 export default defineEventHandler(async (event) => {
@@ -10,8 +11,8 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const slug = getRouterParam(event, "slug");
-  const filePath = join(process.cwd(), "content", "legal", `${slug}.md`);
+  const params = getRouterParams(event);
+  const filePath = join(process.cwd(), "content", "legal", `${params.slug}.md`);
   try {
     const content = await readFile(filePath, "utf-8");
     return parseMarkdown(content);
@@ -19,7 +20,7 @@ export default defineEventHandler(async (event) => {
   catch {
     throw createError({
       status: ErrorCode.NOT_FOUND,
-      message: `Content not found: ${slug}`
+      message: `Content not found: ${params.slug}`
     });
   }
 });

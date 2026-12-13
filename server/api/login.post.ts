@@ -1,4 +1,4 @@
-import { defineEventHandler, readValidatedBody } from "nuxt/server";
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
 
 export default defineEventHandler(async (event) => {
   const { secure } = useRuntimeConfig();
@@ -63,8 +63,7 @@ export default defineEventHandler(async (event) => {
   ).get();
 
   if (logins) {
-    const eventContext = event.context.cloudflare.context;
-    eventContext.waitUntil(
+    event.waitUntil(
       db.delete(tables.logins).where(eq(tables.logins.user, logins.user)).run()
     );
   }

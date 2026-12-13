@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
@@ -9,7 +11,7 @@ export default defineEventHandler(async (event) => {
 
   const body = validation.data;
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
 
   const update = await db.update(tables.users).set({
     password: hash(body.new_password, secure.salt),

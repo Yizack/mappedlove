@@ -1,4 +1,6 @@
-export default defineNitroPlugin(() => {
+import { definePlugin } from "nitro";
+
+export default definePlugin(() => {
   sessionHooks.hook("fetch", async (session) => {
     if (!session.user) return;
 

@@ -1,9 +1,11 @@
+import { createError, defineEventHandler, getRouterParams, readValidatedBody } from "nuxt/server";
+
 export default defineEventHandler(async (event): Promise<MappedLoveMarker> => {
   const { user } = await requireUserSession(event);
   if (!user.bond) throw createError({ status: ErrorCode.NOT_FOUND, message: "bond_not_found" });
-  const params = await getValidatedRouterParams(event, z.object({
+  const params = z.object({
     id: z.coerce.number()
-  }).parse);
+  }).parse(getRouterParams(event));
 
   const validation = await readValidatedBody(event, z.object({
     lat: z.number(),

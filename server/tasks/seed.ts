@@ -1,3 +1,6 @@
+import { useRuntimeConfig } from "nuxt/server";
+import { defineTask } from "nitro/task";
+
 const date = Date.now();
 const testPassword = process.env.TEST_PASSWORD || "test";
 const testEmail = process.env.TEST_EMAIL;

@@ -1,11 +1,17 @@
+import { createError, defineEventHandler, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
   const { user } = await requireUserSession(event);
 
-  const body = await readMultipartFormData(event);
-  const formData = await readFormData(event);
+  const formData = await event.req.formData();
   const file = formData.get("file") as File;
 
-  if (!body || !file || !user.bond) throw createError({ status: ErrorCode.BAD_REQUEST, message: "bad_request" });
+  if (!(file instanceof File) || !user.bond) {
+    throw createError({
+      status: ErrorCode.BAD_REQUEST,
+      message: "bad_request"
+    });
+  }
 
   ensureBlob(file, {
     types: ["image/jpeg", "image/png", "image/gif", "image/webp"]
@@ -19,12 +25,17 @@ export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
 
   const today = Date.now();
 
-  const form: { [key: string]: string } = {};
-
-  for (const { name, data } of body) {
-    if (!name || name === "file") continue;
-    form[name] = data.toString();
-  }
+  const form = z.object({
+    marker: z.coerce.number().int(),
+    description: z.string().nullable(),
+    year: z.coerce.number().int().positive(),
+    month: z.coerce.number().int().min(1).max(12)
+  }).parse({
+    marker: formData.get("marker"),
+    description: formData.get("description"),
+    year: formData.get("year"),
+    month: formData.get("month")
+  });
 
   const story = await db.insert(tables.stories).values({
     marker: Number(form.marker),
@@ -37,7 +48,7 @@ export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
     updatedAt: today
   }).returning().get();
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
   const storyHash = hash([story.id, user.bond.code].join(), secure.salt);
   const storyUpdate = { ...story, hash: storyHash };
   const uploaded = await uploadImage(file, {

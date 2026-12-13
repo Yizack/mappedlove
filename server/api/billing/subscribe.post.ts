@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
@@ -12,7 +14,7 @@ export default defineEventHandler(async (event) => {
 
   if (body.bondId !== user.bond?.id) throw createError({ status: ErrorCode.BAD_REQUEST, message: "bond_not_found" });
 
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
   const paddle = new Paddle(config.paddle.secret);
 
   const transaction = await paddle.getPaddleTransaction(body.transactionId);

@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const body = await readValidatedBody(event, z.object({
     token: z.base64url(),
@@ -7,7 +9,7 @@ export default defineEventHandler(async (event) => {
   const session = await getUserSession(event);
   let user: Pick<User, "id" | "email" | "updatedAt" | "bond">;
 
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
 
   if (body && body.token && body.email) {
     const foundUser = await db.select({

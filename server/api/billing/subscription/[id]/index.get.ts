@@ -1,10 +1,12 @@
+import { defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
-  const params = await getValidatedRouterParams(event, z.object({
+  const params = z.object({
     id: z.string().startsWith("sub_")
-  }).parse);
+  }).parse(getRouterParams(event));
 
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
   const paddle = new Paddle(config.paddle.secret);
   const subscription = await paddle.getPaddleSubscription(params.id);
   const transactions = await paddle.getPaddleTransactions(params.id);

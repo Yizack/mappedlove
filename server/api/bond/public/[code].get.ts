@@ -1,7 +1,9 @@
+import { createError, defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event): Promise<MappedLovePublicMap> => {
-  const params = await getValidatedRouterParams(event, z.object({
+  const params = z.object({
     code: z.string().min(5).toUpperCase()
-  }).parse);
+  }).parse(getRouterParams(event));
 
   const { user } = await getUserSession(event);
 
@@ -30,7 +32,7 @@ export default defineEventHandler(async (event): Promise<MappedLovePublicMap> =>
     throw createError({ status: ErrorCode.NOT_FOUND, message: "bond_not_found" });
   }
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
 
   const storiesHashed = stories.map(story => ({
     ...story,

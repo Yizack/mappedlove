@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
@@ -11,7 +13,7 @@ export default defineEventHandler(async (event) => {
 
   const text = `The user ${user.email} - ${user.id} has requested a refund for the following reason: ${body.reason}`;
 
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
   const mailchannels = useMailChannels();
   const { error } = await mailchannels.send({
     to: {

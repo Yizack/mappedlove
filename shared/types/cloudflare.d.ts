@@ -1,17 +1,4 @@
-import type { CfProperties, ExecutionContext, ExecutionContext, ImagesBinding, Request } from "@cloudflare/workers-types";
-
-declare module "h3" {
-  interface H3EventContext {
-    cf: CfProperties;
-    cloudflare: {
-      request: Request;
-      env: {
-        IMAGES: ImagesBinding;
-      };
-      context: ExecutionContext;
-    };
-  }
-}
+import type { ExecutionContext, ExecutionContext, ImagesBinding, Request } from "@cloudflare/workers-types";
 
 declare module "nuxt/server" {
   interface RequestEventContext {
@@ -22,6 +9,10 @@ declare module "nuxt/server" {
       };
       context: ExecutionContext;
     };
+  }
+
+  interface RequestEvent {
+    waitUntil: (promise: Promise<unknown>) => void;
   }
 }
 

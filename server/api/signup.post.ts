@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const validation = await readValidatedBody(event, z.object({
     email: z.email().transform(v => v.toLowerCase().trim()),
@@ -17,7 +19,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const verify = await verifyTurnstileToken(body.turnstile, event);
+  const verify = await verifyTurnstileToken(body.turnstile);
 
   if (!verify.success) {
     throw createError({
@@ -28,7 +30,7 @@ export default defineEventHandler(async (event) => {
 
   if (!isValidPassword(body.password)) throw createError({ status: ErrorCode.BAD_REQUEST, message: "password_invalid" });
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
 
   const today = Date.now();
   const user = await db.insert(tables.users).values({

@@ -1,39 +1,55 @@
+import { createError, defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
   const { user } = await requireUserSession(event);
 
-  const body = await readMultipartFormData(event);
-  const formData = await readFormData(event);
+  const formData = await event.req.formData();
   const file = formData.get("file") as File;
 
-  if (!body || !user.bond) throw createError({ status: ErrorCode.BAD_REQUEST, message: "bad_request" });
+  if (!user.bond || (file !== null && !(file instanceof File))) {
+    throw createError({
+      status: ErrorCode.BAD_REQUEST,
+      message: "bad_request"
+    });
+  }
+
   if (file) {
     ensureBlob(file, {
       types: ["image/jpeg", "image/png", "image/gif", "image/webp"]
     });
   }
+
   const today = Date.now();
 
-  const params = await getValidatedRouterParams(event, z.object({
+  const params = z.object({
     id: z.coerce.number()
-  }).parse);
+  }).parse(getRouterParams(event));
 
-  const form: { [key: string]: string } = {};
-
-  for (const { name, data } of body) {
-    if (!name || name === "file") continue;
-    form[name] = data.toString();
-  }
+  const form = z.object({
+    description: z.string().nullable(),
+    year: z.coerce.number().int().positive(),
+    month: z.coerce.number().int().min(1).max(12)
+  }).parse({
+    description: formData.get("description"),
+    year: formData.get("year"),
+    month: formData.get("month")
+  });
 
   const story = await db.update(tables.stories).set({
     description: form.description || null,
-    year: Number(form.year),
-    month: Number(form.month),
+    year: form.year,
+    month: form.month,
     updatedAt: today
-  }).where(and(eq(tables.stories.id, params.id), eq(tables.stories.bond, user.bond.id))).returning().get();
+  }).where(
+    and(
+      eq(tables.stories.id, params.id),
+      eq(tables.stories.bond, user.bond.id)
+    )
+  ).returning().get();
 
   if (!story) throw createError({ status: ErrorCode.NOT_FOUND, message: "story_not_found" });
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
   const storyHash = hash([story.id, user.bond.code].join(), secure.salt);
   const storyPatch = { ...story, hash: storyHash };
 

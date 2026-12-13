@@ -1,3 +1,4 @@
+import { $fetch } from "ofetch";
 import type { IAdjustmentResponse, ISubscriptionResponse, ITransactionResponse, TransactionInvoicePDF } from "@paddle/paddle-node-sdk";
 
 const baseURL = import.meta.dev ? "https://sandbox-api.paddle.com" : "https://api.paddle.com";

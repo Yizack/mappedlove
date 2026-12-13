@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, readBody, useRuntimeConfig } from "nuxt/server";
 import type { IEventsResponse, ITransactionNotificationResponse } from "@paddle/paddle-node-sdk";
 
 export default defineEventHandler(async (event) => {
@@ -11,7 +12,7 @@ export default defineEventHandler(async (event) => {
   if (webhook.data.status !== "completed" || !webhook.data.custom_data || !webhook.data.subscription_id)
     throw createError({ status: ErrorCode.BAD_REQUEST, message: "invalid_webhook_data" });
 
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
   const paddle = new Paddle(config.paddle.secret);
   const subscription = await paddle.getPaddleSubscription(webhook.data.subscription_id);
   if (!subscription)

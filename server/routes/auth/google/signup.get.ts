@@ -1,4 +1,4 @@
-import { sendRedirect } from "nuxt/server";
+import { createError, sendRedirect } from "nuxt/server";
 
 export default defineOAuthGoogleEventHandler({
   config: {

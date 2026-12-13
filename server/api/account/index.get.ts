@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, getValidatedQuery, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const query = await getValidatedQuery(event, z.object({
     id: z.coerce.number().optional(),
@@ -22,7 +24,7 @@ export default defineEventHandler(async (event) => {
 
   if (!userData) throw createError({ status: ErrorCode.NOT_FOUND, message: "user_not_found" });
   const { password, ...user } = userData; // Removes the password field from the user object
-  const config = useRuntimeConfig(event);
+  const config = useRuntimeConfig();
 
   if (!query.id) {
     const token = await generateToken([user.id, user.updatedAt]);
@@ -69,10 +71,8 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  setResponseHeaders(event, {
-    "content-disposition": `attachment; filename="mappedlove-id${user.id}-account-data.json"`,
-    "content-type": "application/json"
-  });
+  event.res.headers.set("content-disposition", `attachment; filename="mappedlove-id${user.id}-account-data.json"`);
+  event.res.headers.set("content-type", "application/json");
 
   return JSON.stringify(accountData, null, 2);
 });

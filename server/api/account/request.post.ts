@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const body = await readValidatedBody(event, z.object({
     email: z.email().transform(v => v.toLowerCase().trim()),
@@ -5,7 +7,7 @@ export default defineEventHandler(async (event) => {
     turnstile: z.string()
   }).parse);
 
-  const verify = await verifyTurnstileToken(body.turnstile, event);
+  const verify = await verifyTurnstileToken(body.turnstile);
 
   if (!verify.success) {
     throw createError({

@@ -1,3 +1,5 @@
+import { createError, defineEventHandler } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
   if (!user) throw createError({ status: ErrorCode.FORBIDDEN, message: "forbidden" });

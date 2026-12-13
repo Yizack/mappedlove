@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server";
 import { localization } from "~~/shared/utils/localization";
 
 export default defineEventHandler(async (event): Promise<User> => {

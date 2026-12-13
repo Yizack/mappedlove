@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const validation = await readValidatedBody(event, z.object({
     email: z.email().transform(v => v.toLowerCase().trim()),
@@ -25,7 +27,7 @@ export default defineEventHandler(async (event) => {
 
   if (isTokenDateExpired(user.updatedAt)) throw createError({ status: ErrorCode.UNAUTHORIZED, message: "recovery_expired" });
 
-  const { secure } = useRuntimeConfig(event);
+  const { secure } = useRuntimeConfig();
   await db.update(tables.users).set({
     password: hash(body.password, secure.salt),
     updatedAt: Date.now()

@@ -1,7 +1,9 @@
+import { createError, defineEventHandler } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
-  const formData = await readFormData(event);
+  const formData = await event.req.formData();
   const file = formData.get("file") as File;
 
   if (!file) throw createError({ status: ErrorCode.BAD_REQUEST, message: "bad_request" });

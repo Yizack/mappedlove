@@ -1,3 +1,5 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
 
