@@ -11,4 +11,6 @@ export default defineEventHandler(async (event) => {
   event.waitUntil(
     db.delete(tables.markers).where(and(eq(tables.markers.id, params.id), eq(tables.markers.bond, user.bond.id))).run()
   );
+
+  event.res.status = 204;
 });

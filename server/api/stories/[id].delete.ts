@@ -16,4 +16,6 @@ export default defineEventHandler(async (event) => {
       db.delete(tables.stories).where(and(eq(tables.stories.id, params.id), eq(tables.stories.bond, user.bond.id))).run()
     ])
   );
+
+  event.res.status = 204;
 });

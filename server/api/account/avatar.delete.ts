@@ -20,4 +20,6 @@ export default defineEventHandler(async (event) => {
   event.waitUntil(
     deleteImage(`avatars/${user.hash}`)
   );
+
+  event.res.status = 204;
 });

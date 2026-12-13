@@ -18,4 +18,6 @@ export default defineEventHandler(async (event) => {
     password: hash(body.new_password, secure.salt),
     updatedAt: Date.now()
   }).where(and(eq(tables.users.id, user.id), eq(tables.users.password, hash(body.current_password, secure.salt)))).run();
+
+  event.res.status = 204;
 });

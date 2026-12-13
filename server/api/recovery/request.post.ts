@@ -36,4 +36,6 @@ export default defineEventHandler(async (event) => {
       message: error.message
     });
   }
+
+  event.res.status = 204;
 });

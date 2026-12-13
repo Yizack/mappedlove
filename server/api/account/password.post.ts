@@ -25,4 +25,6 @@ export default defineEventHandler(async (event) => {
   delete user.passwordless;
   const session = { user: { ...user, ...update } };
   await setUserSessionNullish(event, session);
+
+  event.res.status = 204;
 });

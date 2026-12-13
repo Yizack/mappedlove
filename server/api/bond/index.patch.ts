@@ -25,4 +25,6 @@ export default defineEventHandler(async (event) => {
       eq(tables.bonds.partner2, user.id)
     )
   )).run();
+
+  event.res.status = 204;
 });

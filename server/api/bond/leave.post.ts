@@ -24,4 +24,6 @@ export default defineEventHandler(async (event) => {
 
   const session = { user: { ...user, bond: null } };
   await setUserSessionNullish(event, session);
+
+  event.res.status = 204;
 });

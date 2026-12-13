@@ -29,4 +29,6 @@ export default defineEventHandler(async (event) => {
     confirmed: true,
     updatedAt: Date.now()
   }).where(eq(tables.users.id, user.id)).run();
+
+  event.res.status = 204;
 });

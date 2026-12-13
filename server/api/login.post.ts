@@ -77,4 +77,6 @@ export default defineEventHandler(async (event) => {
 
   const session = { user: { ...user, bond, hash: userHash } };
   await setUserSessionNullish(event, session, { maxAge });
+
+  event.res.status = 204;
 });

@@ -65,4 +65,6 @@ export default defineEventHandler(async (event) => {
       });
     }
   }
+
+  event.res.status = 204;
 });

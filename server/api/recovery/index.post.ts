@@ -32,4 +32,6 @@ export default defineEventHandler(async (event) => {
     password: hash(body.password, secure.salt),
     updatedAt: Date.now()
   }).where(eq(tables.users.id, user.id)).run();
+
+  event.res.status = 204;
 });

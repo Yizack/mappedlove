@@ -20,7 +20,10 @@ export default defineEventHandler(async (event) => {
     changes.push({ id: marker.id, order: newOrder });
   }
 
-  if (changes.length === 0) return;
+  if (changes.length === 0) {
+    event.res.status = 204;
+    return;
+  }
 
   // Calculate batch size: each marker uses 3 params (2 in CASE + 1 in inArray)
   // Plus 2 fixed parameters (bond.id and updatedAt)
@@ -52,4 +55,6 @@ export default defineEventHandler(async (event) => {
       )).run()
     );
   }
+
+  event.res.status = 204;
 });

@@ -49,4 +49,6 @@ export default defineEventHandler(async (event) => {
   );
 
   await clearUserSession(event);
+
+  event.res.status = 204;
 });
