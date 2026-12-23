@@ -3,6 +3,7 @@ definePageMeta({ layout: "utils", middleware: "authenticated" });
 
 const submit = ref({ loading: false, error: false });
 const needsRecovery = ref(false);
+const { $fetch } = useNuxtApp();
 
 const form = useFormState({
   email: ""

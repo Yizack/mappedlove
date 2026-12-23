@@ -6,7 +6,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits(["new", "delete"]);
-const { $toasts } = useNuxtApp();
+const { $fetch, $toasts } = useNuxtApp();
 const { user } = useUserSession();
 
 const deleteButton = ref<Record<number, boolean>>({});

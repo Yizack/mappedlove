@@ -4,6 +4,7 @@ definePageMeta({ layout: "utils" });
 const submit = ref({ loading: false, error: false });
 const requested = ref(false);
 const { query } = useRoute("account-data");
+const { $fetch } = useNuxtApp();
 
 const form = useFormState({
   request: query.request || "download",

@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits(["moved", "select"]);
 
-const { $Leaflet, $bootstrap } = useNuxtApp();
+const { $fetch, $Leaflet, $bootstrap } = useNuxtApp();
 const leaflet = ref<InstanceType<typeof $Leaflet>>();
 const map = ref<HTMLElement>();
 const movedMarker = ref<{ id: number, lat: number, lng: number }>();

@@ -4,7 +4,7 @@ import { VueDatePicker } from "@vuepic/vue-datepicker";
 definePageMeta({ layout: "app", middleware: "session" });
 
 const { user, clear } = useUserSession();
-const { $countries, $toasts } = useNuxtApp();
+const { $fetch, $countries, $toasts } = useNuxtApp();
 const colorMode = useColorMode();
 
 const dark = ref(colorMode.preference === "dark");

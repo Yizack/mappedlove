@@ -7,7 +7,7 @@ const needsConfirm = ref(query.error === "verify_needed" ? true : false);
 const resent = ref(false);
 const submit = ref({ loading: false, error: false });
 
-const { $toasts } = useNuxtApp();
+const { $fetch, $toasts } = useNuxtApp();
 
 const form = useFormState({
   email: meta.email || "",

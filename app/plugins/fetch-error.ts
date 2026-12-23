@@ -1,15 +1,19 @@
 export default defineNuxtPlugin({
   name: "fetch-error",
   parallel: true,
-  dependsOn: ["toasts"],
-  async setup () {
-    const { $toasts } = useNuxtApp();
+  setup () {
+    const nuxtApp = useNuxtApp();
 
-    globalThis.$fetch = $fetch.create({
+    const fetch = $fetch.create({
       onResponseError: ({ response }) => {
+        if (import.meta.server) return;
         const message = response.status === 500 ? t("error_any") : t(response._data.message);
-        $toasts.add({ message, success: false });
+        nuxtApp.$toasts.add({ message, success: false });
       }
     });
+
+    return {
+      provide: { fetch }
+    };
   }
 });

@@ -16,7 +16,7 @@ const { query } = useRoute("app-premium-subscribe");
 const isPtxnValid = ref(false);
 if (query._ptxn) loading.value = true;
 
-const { $paddle, $toasts } = useNuxtApp();
+const { $fetch, $paddle, $toasts } = useNuxtApp();
 const initialized = ref(false);
 
 const checkout = async () => {

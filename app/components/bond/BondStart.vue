@@ -3,6 +3,7 @@ const emit = defineEmits(["bond"]);
 
 const submitted = ref(false);
 const code = ref("");
+const { $fetch } = useNuxtApp();
 
 const createBond = async () => {
   submitted.value = true;

@@ -6,6 +6,8 @@ onBeforeRouteLeave((to, from, next) => {
   next();
 });
 
+const { $fetch } = useNuxtApp();
+
 const loaded = ref(false);
 const verified = ref(false);
 

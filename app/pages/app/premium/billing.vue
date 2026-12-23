@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: "app", middleware: "session" });
 
-const { $toasts } = useNuxtApp();
+const { $fetch, $toasts } = useNuxtApp();
 
 const { user } = useUserSession();
 const isValidSubscription = computed(() => Boolean(user.value?.bond?.subscriptionId));

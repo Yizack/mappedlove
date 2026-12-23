@@ -5,7 +5,7 @@ const props = defineProps<{
   bond: MappedLoveBond;
 }>();
 
-const { $toasts, $bootstrap, payload } = useNuxtApp();
+const { $fetch, $toasts, $bootstrap, payload } = useNuxtApp();
 
 const deleteButton = ref(false);
 const coupleDate = ref(props.bond.coupleDate);

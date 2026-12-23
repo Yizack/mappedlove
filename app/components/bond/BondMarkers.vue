@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits(["new", "delete", "select", "edit"]);
-const { $toasts, $bootstrap, $countries, $Leaflet } = useNuxtApp();
+const { $fetch, $toasts, $bootstrap, $countries, $Leaflet } = useNuxtApp();
 
 const edit = ref(false);
 const dragOptions = {

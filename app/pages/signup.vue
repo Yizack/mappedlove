@@ -2,6 +2,7 @@
 definePageMeta({ layout: "access", middleware: "authenticated" });
 
 const { query } = useRoute("signup");
+const { $fetch } = useNuxtApp();
 
 const form = useFormState({
   name: "",

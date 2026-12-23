@@ -2,7 +2,7 @@
 definePageMeta({ layout: "utils" });
 
 const { params } = useRoute("recovery-emailCode-token");
-const { $toasts } = useNuxtApp();
+const { $fetch, $toasts } = useNuxtApp();
 
 const emailCode = ref(params.emailCode);
 const token = ref(params.token);

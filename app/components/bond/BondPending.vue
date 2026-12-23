@@ -5,6 +5,8 @@ defineProps<{
 
 const emit = defineEmits(["bond"]);
 
+const { $fetch } = useNuxtApp();
+
 const cancelBond = () => {
   $fetch("/api/bond", {
     method: "DELETE"
