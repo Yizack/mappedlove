@@ -1,4 +1,5 @@
-import { createError, defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+import { createError, defineEventHandler, useRuntimeConfig } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
 
 export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
   const { user } = await requireUserSession(event);
@@ -21,9 +22,9 @@ export default defineEventHandler(async (event): Promise<MappedLoveStory> => {
 
   const today = Date.now();
 
-  const params = z.object({
+  const params = await getValidatedRouterParams(event, z.object({
     id: z.coerce.number()
-  }).parse(getRouterParams(event));
+  }).parse);
 
   const form = z.object({
     description: z.string().nullable(),

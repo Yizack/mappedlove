@@ -1,10 +1,12 @@
-import { defineEventHandler, getRouterParams, getValidatedQuery, useRuntimeConfig } from "nuxt/server";
+import { defineEventHandler, getValidatedQuery, useRuntimeConfig } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
 
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
-  const params = z.object({
+
+  const params = await getValidatedRouterParams(event, z.object({
     id: z.string().startsWith("sub_")
-  }).parse(getRouterParams(event));
+  }).parse);
 
   const query = await getValidatedQuery(event, z.object({
     after: z.string().optional()

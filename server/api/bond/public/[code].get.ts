@@ -1,9 +1,10 @@
-import { createError, defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+import { createError, defineEventHandler, useRuntimeConfig } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
 
 export default defineEventHandler(async (event): Promise<MappedLovePublicMap> => {
-  const params = z.object({
+  const params = await getValidatedRouterParams(event, z.object({
     code: z.string().min(5).toUpperCase()
-  }).parse(getRouterParams(event));
+  }).parse);
 
   const { user } = await getUserSession(event);
 

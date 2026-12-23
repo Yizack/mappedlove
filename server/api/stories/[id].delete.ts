@@ -1,11 +1,13 @@
-import { createError, defineEventHandler, getRouterParams, useRuntimeConfig } from "nuxt/server";
+import { createError, defineEventHandler, useRuntimeConfig } from "nuxt/server";
+import { getValidatedRouterParams } from "~~/server/utils/validate";
 
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
   if (!user.bond) throw createError({ status: ErrorCode.NOT_FOUND, message: "bond_not_found" });
-  const params = z.object({
+
+  const params = await getValidatedRouterParams(event, z.object({
     id: z.coerce.number()
-  }).parse(getRouterParams(event));
+  }).parse);
 
   const { secure } = useRuntimeConfig();
   const storyHash = hash([params.id, user.bond.code].join(), secure.salt);
