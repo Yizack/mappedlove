@@ -1,4 +1,5 @@
 import type { RequestEvent } from "nuxt/server";
+import type { ServerRequest } from "srvx";
 import type { ReadableStream } from "@cloudflare/workers-types";
 
 export const createThumbnail = async (event: RequestEvent, file: File, options: { name: string, metadata?: Record<string, string> }) => {
@@ -7,8 +8,12 @@ export const createThumbnail = async (event: RequestEvent, file: File, options: 
   formData.append("file", file);
 
   const stream = file.stream() as unknown as ReadableStream<Uint8Array>;
+  const req: ServerRequest = event.req;
+  const images = req.runtime?.cloudflare?.env.IMAGES;
 
-  const imageBinding = await event.context.cloudflare.env.IMAGES.input(stream)
+  if (!images) throw new Error("Cloudflare Images binding is unavailable");
+
+  const imageBinding = await images.input(stream)
     .transform({
       fit: "cover",
       height: 75,
