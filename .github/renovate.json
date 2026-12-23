@@ -16,5 +16,7 @@
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "1 day"
     }
-  ]
+  ],
+  // TODO: Remove this once bootstrap supports the sass-embedded v2
+  "ignoreDeps": ["sass-embedded"]
 }
