@@ -1,4 +1,5 @@
 import { SITE } from "../shared/utils/site.ts";
+import cookieControl from "./cookie-control.ts";
 import icons from "./icons.ts";
 
 export default defineNuxtConfig({
@@ -158,10 +159,7 @@ export default defineNuxtConfig({
       ]
     }
   },
-  cookieControl: {
-    isControlButtonEnabled: false,
-    locales: ["en", "es"]
-  },
+  cookieControl,
   icon: {
     mode: "svg",
     provider: "none",
