@@ -55,7 +55,9 @@ export default defineNuxtConfig({
         { name: "apple-mobile-web-app-title", content: SITE.name },
         { name: "application-name", content: SITE.name },
         { name: "msapplication-TileColor", content: "#ffffff" },
-        { name: "theme-color", content: "#c25050" },
+        { name: "theme-color", content: "#c25050", media: "(prefers-color-scheme: light)" },
+        { name: "theme-color", content: "#ffafa9", media: "(prefers-color-scheme: dark)" },
+        { name: "color-scheme", content: "light dark" },
         { name: "apple-mobile-web-app-capable", content: SITE.name }
       ]
     }
