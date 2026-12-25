@@ -1,24 +1,36 @@
 <script setup lang="ts">
 definePageMeta({ layout: "utils" });
 
-const { params, query } = useRoute("account-data-emailCode-token");
+const { params, query } = useRoute("account-data-code-token");
 const { $fetch, $toasts } = useNuxtApp();
 
-const emailCode = ref(params.emailCode);
 const token = ref(params.token);
 const submit = ref({ loading: false, error: false });
 
-const email = ref("");
-try {
-  email.value = fromBase64URL(emailCode.value);
-}
-catch (e) {
-  console.warn(e);
+const { data, error } = await useFetch("/api/account/email", {
+  query: {
+    code: params.code
+  }
+});
+
+if (error.value) {
+  const status = error.value.status || ErrorCode.INTERNAL_SERVER_ERROR;
   throw createError({
-    status: ErrorCode.BAD_REQUEST,
-    message: t("invalid_email_token")
+    status,
+    message: status === ErrorCode.BAD_REQUEST ? t("invalid_email_token") : error.value.message,
+    fatal: true
   });
 }
+
+if (!data.value) {
+  throw createError({
+    status: ErrorCode.INTERNAL_SERVER_ERROR,
+    message: t("error_any"),
+    fatal: true
+  });
+}
+
+const email = ref(data.value.email);
 
 const form = useFormState({
   email: email.value,
@@ -30,7 +42,7 @@ const submitRequest = async () => {
   let message: string | null = null;
   if (query.request === "download") {
     message = t("account_data_request_download_success");
-    navigateTo(`/api/account?token=${params.token}&emailCode=${params.emailCode}`, { external: true });
+    navigateTo(`/api/account?token=${params.token}&code=${params.code}`, { external: true });
   }
   else if (query.request === "delete" && confirm(t("delete_account_confirm"))) {
     await $fetch("/api/account", {

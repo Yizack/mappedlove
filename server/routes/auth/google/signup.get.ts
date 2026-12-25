@@ -29,10 +29,11 @@ export default defineOAuthGoogleEventHandler({
     if (!connection) return sendRedirect(event, "/signup?error=user_exists");
 
     const token = await generateToken([user.id, user.updatedAt]);
+    const code = await encryptEmail(email);
 
     const { html, text } = await renderEmail("AccountVerify", {
       lang: "en",
-      verifyLink: `${SITE.host}/verify/${toBase64URL(email)}/${token}`
+      verifyLink: `${SITE.host}/verify/${code}/${token}`
     });
 
     const mailchannels = useMailChannels();

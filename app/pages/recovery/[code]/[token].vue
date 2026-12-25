@@ -1,26 +1,36 @@
 <script setup lang="ts">
 definePageMeta({ layout: "utils" });
 
-const { params } = useRoute("recovery-emailCode-token");
+const { params } = useRoute("recovery-code-token");
 const { $fetch, $toasts } = useNuxtApp();
 
-const emailCode = ref(params.emailCode);
 const token = ref(params.token);
 const submit = ref({ loading: false, error: false });
 const passwordFocus = ref(false);
 const isValidPass = ref(false);
 
-const email = ref("");
-try {
-  email.value = fromBase64URL(emailCode.value);
-}
-catch (e) {
-  console.warn(e);
+const { data, error } = await useFetch("/api/account/email", {
+  query: { code: params.code }
+});
+
+if (error.value) {
+  const status = error.value.status || ErrorCode.INTERNAL_SERVER_ERROR;
   throw createError({
-    status: ErrorCode.BAD_REQUEST,
-    message: t("invalid_email_code")
+    status,
+    message: status === ErrorCode.BAD_REQUEST ? t("invalid_email_code") : error.value.message,
+    fatal: true
   });
 }
+
+if (!data.value) {
+  throw createError({
+    status: ErrorCode.INTERNAL_SERVER_ERROR,
+    message: t("error_any"),
+    fatal: true
+  });
+}
+
+const email = ref(data.value.email);
 
 const form = useFormState({
   email: email.value,

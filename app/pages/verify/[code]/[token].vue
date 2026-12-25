@@ -11,20 +11,31 @@ const { $fetch } = useNuxtApp();
 const loaded = ref(false);
 const verified = ref(false);
 
-const { params, meta } = useRoute("verify-emailCode-token");
-const emailCode = ref(params.emailCode);
+const { params, meta } = useRoute("verify-code-token");
 const token = ref(params.token);
-const email = ref("");
-try {
-  email.value = fromBase64URL(emailCode.value);
-}
-catch (e) {
-  console.warn(e);
+
+const { data, error } = await useFetch("/api/account/email", {
+  query: { code: params.code }
+});
+
+if (error.value) {
+  const status = error.value.status || ErrorCode.INTERNAL_SERVER_ERROR;
   throw createError({
-    status: ErrorCode.BAD_REQUEST,
-    message: t("invalid_email_code")
+    status,
+    message: status === ErrorCode.BAD_REQUEST ? t("invalid_email_code") : error.value.message,
+    fatal: true
   });
 }
+
+if (!data.value) {
+  throw createError({
+    status: ErrorCode.INTERNAL_SERVER_ERROR,
+    message: t("error_any"),
+    fatal: true
+  });
+}
+
+const email = ref(data.value.email);
 
 const verifyEmail = async () => {
   if (!email.value) return;
@@ -33,14 +44,14 @@ const verifyEmail = async () => {
     body: { email: email.value, token: token.value }
   }).then(() => {
     verified.value = true;
-    meta.email = email;
+    meta.email = email.value;
   }).catch(() => {}).finally(() => {
     loaded.value = true;
   });
 };
 
 onMounted(async () => {
-  if (!(emailCode.value && token.value)) return;
+  if (!(params.code && token.value)) return;
   await verifyEmail();
 });
 

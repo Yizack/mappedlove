@@ -1,6 +1,6 @@
 import { subtle } from "node:crypto";
 import { Buffer } from "node:buffer";
-import { useRuntimeConfig } from "nuxt/server";
+import { createError, useRuntimeConfig } from "nuxt/server";
 import { digest } from "ohash";
 
 export * as z from "zod";
@@ -47,8 +47,55 @@ export const toBase64URL = (data: string | ArrayBuffer) => {
   return Buffer.from(data as string | Uint8Array).toString("base64url");
 };
 
-const HMAC_SHA256 = { name: "HMAC", hash: "SHA-256" };
 const encoder = new TextEncoder();
+const HMAC_SHA256 = { name: "HMAC", hash: "SHA-256" };
+const EMAIL_IV_LENGTH = 12;
+const EMAIL_TAG_LENGTH = 16;
+
+const getEmailEncryptionKey = async (secret: string) => {
+  const keyData = await subtle.digest(
+    "SHA-256",
+    encoder.encode(`mappedlove:account-data-email:${secret}`)
+  );
+
+  return subtle.importKey("raw", keyData, "AES-GCM", false, ["encrypt", "decrypt"]);
+};
+
+const invalidEmailToken = () => createError({
+  status: ErrorCode.BAD_REQUEST,
+  message: "invalid_email_token"
+});
+
+export const encryptEmail = async (email: string, secret = useRuntimeConfig().secure.secret) => {
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(EMAIL_IV_LENGTH));
+  const key = await getEmailEncryptionKey(secret);
+  const ciphertext = await subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(email));
+
+  return Buffer.concat([Buffer.from(iv), Buffer.from(ciphertext)]).toString("base64url");
+};
+
+export const decryptEmail = async (code: string, secret = useRuntimeConfig().secure.secret) => {
+  const data = Buffer.from(code, "base64url");
+
+  if (data.length <= EMAIL_IV_LENGTH + EMAIL_TAG_LENGTH) {
+    throw invalidEmailToken();
+  }
+
+  const key = await getEmailEncryptionKey(secret);
+
+  try {
+    const email = await subtle.decrypt({
+      name: "AES-GCM",
+      iv: data.subarray(0, EMAIL_IV_LENGTH),
+      tagLength: 128
+    }, key, data.subarray(EMAIL_IV_LENGTH));
+    return Buffer.from(email).toString("utf-8");
+  }
+  catch (error) {
+    if (!(error instanceof Error) || error.name !== "OperationError") throw error;
+    throw invalidEmailToken();
+  }
+};
 
 export const generateToken = async (fields: (unknown)[]) => {
   const config = useRuntimeConfig();

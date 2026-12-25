@@ -4,11 +4,11 @@ export default defineEventHandler(async (event) => {
   const query = await getValidatedQuery(event, z.object({
     id: z.coerce.number().optional(),
     token: z.base64url().optional(),
-    emailCode: z.base64url().optional()
+    code: z.base64url().optional()
   }).refine((data) => {
-    return (data.id && !data.token && !data.emailCode) || (!data.id && data.token && data.emailCode);
+    return (data.id && !data.token && !data.code) || (!data.id && data.token && data.code);
   }, {
-    path: ["id", "token", "emailCode"]
+    path: ["id", "token", "code"]
   }).parse);
 
   if (query.id) {
@@ -18,13 +18,14 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  const userEq = query.id ? eq(tables.users.id, query.id) : eq(tables.users.email, fromBase64URL(query.emailCode!));
+  const config = useRuntimeConfig();
+  const userEmail = query.id ? undefined : await decryptEmail(query.code!);
+  const userEq = query.id ? eq(tables.users.id, query.id) : eq(tables.users.email, userEmail!);
 
   const userData = await db.select().from(tables.users).where(userEq).get();
 
   if (!userData) throw createError({ status: ErrorCode.NOT_FOUND, message: "user_not_found" });
   const { password, ...user } = userData; // Removes the password field from the user object
-  const config = useRuntimeConfig();
 
   if (!query.id) {
     const token = await generateToken([user.id, user.updatedAt]);

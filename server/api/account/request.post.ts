@@ -23,10 +23,11 @@ export default defineEventHandler(async (event) => {
   if (!user) throw createError({ status: ErrorCode.NOT_FOUND, message: "user_not_found" });
 
   const token = await generateToken([user.id, user.updatedAt]);
+  const code = await encryptEmail(body.email);
 
   const { html, text } = await renderEmail("AccountData", {
     lang: "en",
-    requestLink: `${SITE.host}/account-data/${toBase64URL(body.email)}/${token}?request=${body.request}`,
+    requestLink: `${SITE.host}/account-data/${code}/${token}?request=${body.request}`,
     request: body.request
   });
 
