@@ -165,7 +165,8 @@ export default defineNuxtConfig({
   icon: {
     mode: "svg",
     provider: "none",
-    clientBundle: { icons }
+    clientBundle: { icons },
+    collections: ["solar", "tabler", "logos"]
   },
   mailchannels: {
     from: {
