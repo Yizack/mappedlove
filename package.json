@@ -35,7 +35,7 @@
     "docs:build": "(git fetch --unshallow -q || git fetch --all -q) && vitepress build docs",
     "docs:serve": "vitepress serve docs",
     "test": "pnpx concurrently --raw --kill-others --success first \"node --run dev:test\" \"node --run test:wait && node --run test:vitest\"",
-    "test:wait": "pnpx wait-on http://localhost:3000 && pnpx wait-on http-get://localhost:3000/_nitro/tasks/seed",
+    "test:wait": "pnpx wait-on http://localhost:3000 && curl --fail --silent --show-error --request POST http://localhost:3000/_nitro/tasks/seed",
     "test:vitest": "vitest run --reporter=verbose --config=.config/vitest.ts",
     "test:types": "vue-tsc -b --noEmit"
   },
