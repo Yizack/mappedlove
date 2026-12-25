@@ -12,13 +12,7 @@ export const useSeo = (options: MappedLoveSeoOptions) => {
     ogImage: options.image || `${SITE.host}/${SITE.cover}`,
     ogImageWidth: options.imageWidth || 750,
     ogImageHeight: options.imageHeight || 375,
-    ogImageAlt: options.imageAlt || t("motto"),
-    // Twitter
-    twitterCard: "summary_large_image",
-    // twitterSite: `@${SITE.twitter}`,
-    twitterTitle: options.title,
-    twitterDescription: options.description,
-    twitterImage: options.image || `${SITE.host}/${SITE.cover}`
+    ogImageAlt: options.imageAlt || t("motto")
   });
 
   options.robots = options.robots === undefined ? true : options.robots;
