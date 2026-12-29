@@ -255,8 +255,8 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))
       nuxt-email-renderer:
-        specifier: ^4.2.2
-        version: 4.2.2(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(magic-string@1.5.3)(mlly@1.8.2)(nuxt@5.0.0-alpha.1(89c208757cb5557c5807f7d9dd9dbb83))(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))(vite@8.4.5)(vue@3.5.48(typescript@6.0.3))
+        specifier: ^4.3.0
+        version: 4.3.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(magic-string@1.5.3)(mlly@1.8.2)(nuxt@5.0.0-alpha.1(89c208757cb5557c5807f7d9dd9dbb83))(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))(vite@8.4.5)(vue@3.5.48(typescript@6.0.3))
       nuxt-mailchannels:
         specifier: ^0.5.1
         version: 0.5.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))
@@ -4571,8 +4571,8 @@ packages:
       '@simplewebauthn/server':
         optional: true
 
-  nuxt-email-renderer@4.2.2:
-    resolution: {integrity: sha512-UmZYSuBdUeE7x2hCQuyrv4wpxN6SoqQ8RTBis0Fc0Xu3dDnh44hInJ9llxnWibi4Y9tG1NGp5IqdrKZ6OYtkAw==}
+  nuxt-email-renderer@4.3.0:
+    resolution: {integrity: sha512-tpn0jzsd57Y2ugv6CbFRpxEFmlorooLezwG4KMA1tU716LGdZ++YVH7BjwZejn6KkNWSQt4/WLCEIxkl5MKNQA==}
     peerDependencies:
       '@nuxtjs/i18n': '>=10.0.0'
       nuxt: '>=4.1.0 || ^5.0.0-alpha.0'
@@ -10033,7 +10033,7 @@ snapshots:
       - rolldown
       - unplugin
 
-  nuxt-email-renderer@4.2.2(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(magic-string@1.5.3)(mlly@1.8.2)(nuxt@5.0.0-alpha.1(89c208757cb5557c5807f7d9dd9dbb83))(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))(vite@8.4.5)(vue@3.5.48(typescript@6.0.3)):
+  nuxt-email-renderer@4.3.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(magic-string@1.5.3)(mlly@1.8.2)(nuxt@5.0.0-alpha.1(89c208757cb5557c5807f7d9dd9dbb83))(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))(vite@8.4.5)(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       '@nuxt/devtools-kit': 3.4.5(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))(vite@8.4.5)
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5)(webpack@5.114.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))))
